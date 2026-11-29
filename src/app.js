@@ -51,15 +51,13 @@ app.post("/login", async (req,res) => {
         throw new Error("Invalid Credentials")
     }
 
-    const isPasswordMatched = await bcrypt.compare(password, user.password)
+    const isPasswordMatched = await user.validatePassword(password)
 
     if(!isPasswordMatched){
         throw new Error("Invalid Credentials")
     }
 
-    const token = await jwt.sign({_id : user._id }, "Ankit@132", {
-        expiresIn: '1h'
-    })
+    const token = await user.getJWT()
     
     res.cookie("token", token, {
      expires: new Date(Date.now() + 900000)
