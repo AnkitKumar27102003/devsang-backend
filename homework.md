@@ -79,3 +79,6 @@ S02 EP03
 - install jsonwebtoken
 - In login API, after email and password validation, create a JWT token and send it to user id
 - read the cookies inside your profile API and find the logged in USER
+- UserAuth middleware 
+- Add the userAuth middleware in profile API and a new sendConnectionRequest API
+- Set the expiry of JWT token and cookies to 7 days
