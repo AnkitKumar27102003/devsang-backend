@@ -59,9 +59,11 @@ const userSchema = new mongoose.Schema({
         min : 18
     },
     skills : { 
-       type : [String]
+       type : [String],
+    },
+    about : {
+        type : String
     }
-    
 },{
     timestamps : true
 }

@@ -19,6 +19,24 @@ const signupValidation = (req) => {
     }
 }
 
+const editValidation = (req) => {
+
+    const ALLOWED_EDITS = [
+        "age",
+        "skills",
+        "about",
+        "gender",
+        "photoUrl"
+    ]
+    
+    const isAllowedEdits = Object.keys(req.body).every((k) => {
+        return ALLOWED_EDITS.includes(k);
+    })
+
+    return isAllowedEdits;
+}
+
 module.exports = {
-    signupValidation
+    signupValidation,
+    editValidation
 }
