@@ -25,14 +25,11 @@ const sendConnectionRequest = new mongoose.Schema({
 
 sendConnectionRequest.index({ fromUserId: 1, toUserId: 1 });
 
-sendConnectionRequest.pre("save", function() {
-    const checkingSameUser = this;
-
-    if(checkingSameUser.fromUserId.equals(checkingSameUser.toUserId)) {
-        throw new Error("Cannot send connection request to same yourself")
+sendConnectionRequest.pre("save", async function() {
+    if (this.fromUserId.equals(this.toUserId)) {
+        throw new Error("Cannot send connection request to yourself");
     }
-    next();
-})
+});
 
 const ConnectionRequestModel = new mongoose.model("ConnectionRequest", sendConnectionRequest)
 

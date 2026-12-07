@@ -109,3 +109,5 @@ S02 EP03
 - What is the advantages and disadvantage of creating?
 - Read this arcticle about compond indexes - https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
 - ALWAYS THINK ABOUT CORNER CASE
+
+- Write code with proper validations for POST /request/review/:status/:requestId
