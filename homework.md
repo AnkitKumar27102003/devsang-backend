@@ -115,3 +115,7 @@ S02 EP03
 - Read about ref and populate https://mongoosejs.com/docs/populate.html
 - Create GET /user/requests/received with all the checks
 - GET /user/connections
+
+- Logic for GET /feed API
+- Explore the $nin , $and, $ne and other query operatorators
+- Pagination
