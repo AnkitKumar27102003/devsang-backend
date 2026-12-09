@@ -57,7 +57,7 @@ authRouter.post("/login", async (req,res) => {
      expires: new Date(Date.now() + 900000)
     })
     
-    res.send("Login successfully")
+    res.send(user)
 }catch(err) {
     res.status(401).send("Something went wrong " + err.message)
 }
