@@ -9,7 +9,7 @@ profileRouter.get("/profile/view",userAuth, async (req,res) => {
          const user = req.user
 
          if(!user){
-            throw new Error("please login")
+            res.status(401).send("Please Login")
          }
          
          res.send(user)
