@@ -1,3 +1,4 @@
+const { lifetimeSeconds, cookieOptions } = require("../config/session");
 const express = require("express")
 const bcrypt = require("bcrypt")
 
@@ -28,48 +29,34 @@ authRouter.post("/signup", async (req, res) => {
         res.send("Signup succesfully")
     }
     catch(err) {
-        res.status(400).send("Something went wrong : " + err.message)
+        if (err.code === 11000) return res.status(409).json({ message: "Email already registered." });
+        res.status(400).json({ message: "Check your registration details." });
     }
 })
 
-//Login
-authRouter.post("/login", async (req,res) => {
-
-    const {emailId, password} = req.body
-
+authRouter.post("/login", async (req, res) => {
+    const { emailId, password } = req.body ?? {};
     try {
-
-    const user = await User.findOne({emailId})
-
-    if(!user) {
-        throw new Error("Invalid Credentials")
+        if (typeof emailId !== "string" || typeof password !== "string") {
+            return res.status(400).json({ message: "Email and password are required." });
+        }
+        const user = await User.findOne({ emailId: emailId.trim().toLowerCase() });
+        if (!user || !(await user.validatePassword(password))) {
+            return res.status(401).json({ message: "Invalid credentials." });
+        }
+        const token = await user.getJWT();
+        res.cookie("token", token, { ...cookieOptions, maxAge: lifetimeSeconds * 1000 });
+        const profile = user.toObject();
+        delete profile.password;
+        res.json(profile);
+    } catch {
+        res.status(500).json({ message: "Unable to log in." });
     }
+});
 
-    const isPasswordMatched = await user.validatePassword(password)
-
-    if(!isPasswordMatched){
-        throw new Error("Invalid Credentials")
-    }
-
-    const token = await user.getJWT()
-    
-    res.cookie("token", token, {
-     expires: new Date(Date.now() + 900000)
-    })
-    
-    res.send(user)
-}catch(err) {
-    res.status(401).send("Something went wrong " + err.message)
-}
-})
-
-authRouter.post("/logout", (req,res) => {
-    res.cookie("token" , null , {
-     expires: new Date(Date.now())
-    })
-
-    res.send("Logout successfully")
-})
+authRouter.post("/logout", (req, res) => {
+    res.clearCookie("token", cookieOptions);
+    res.send("Logout successfully");
+});
 
 module.exports = authRouter;
-

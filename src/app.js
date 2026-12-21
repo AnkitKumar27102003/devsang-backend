@@ -1,3 +1,4 @@
+const { origin } = require("./config/session");
 const express = require("express");
 const cookieParser = require('cookie-parser')
 const connectDB = require("./config/database")
@@ -8,10 +9,18 @@ const app = express()
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin,
     credentials: true,
   })
 );
+// CORS alone does not prevent cross-origin form submissions.
+app.use((req, res, next) => {
+    const source = req.get("Origin");
+    if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && source && source !== origin) {
+        return res.status(403).json({ message: "Origin not allowed." });
+    }
+    next();
+});
 app.use(express.json())
 app.use(cookieParser())
 
@@ -27,18 +36,13 @@ app.use("/", profileRouter)
 app.use("/", requestRouter)
 app.use("/", userRouter)
 
+if (require.main === module) {
+    connectDB().then(() => {
+        app.listen(3000, () => console.log("Listening on port 3000"));
+    }).catch(() => {
+        console.error("Database connection failed.");
+        process.exitCode = 1;
+    });
+}
 
-
-
-connectDB().then(() => {
-    console.log("Database is connected")
-    app.listen(3000, ()=> {
-    console.log("app is listening on port 3000")
-})
-
-}).
-catch((err) => {
-    console.log(err.message);
-})
-
-
+module.exports = app;

@@ -1,3 +1,4 @@
+const { lifetimeSeconds } = require("../config/session");
 const mongoose = require("mongoose")
 const validator = require("validator")
 const jwt = require("jsonwebtoken")
@@ -72,11 +73,7 @@ const userSchema = new mongoose.Schema({
 userSchema.methods.getJWT =async function () {
     const user = this;
 
-    const token = await jwt.sign({_id : user._id }, "Ankit@132", {
-        expiresIn: '1h'
-    })
-
-    return token
+    return jwt.sign({ _id: user._id }, process.env.JWT_SECRET, { expiresIn: lifetimeSeconds });
 }
 
 userSchema.methods.validatePassword =async function (passwordEnteredByUser) {
