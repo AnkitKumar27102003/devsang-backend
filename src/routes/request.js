@@ -50,7 +50,7 @@ requestRouter.post("/request/send/:status/:userId" ,userAuth,async (req,res) => 
       });
     }
     catch(err) {
-        res.status(400).send("ERROR wggEg: " + err.message)
+        res.status(400).send("ERROR: " + err.message)
     }
 })
 
