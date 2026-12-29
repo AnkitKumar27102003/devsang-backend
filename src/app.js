@@ -4,7 +4,10 @@ const cookieParser = require('cookie-parser')
 const connectDB = require("./config/database")
 const cors = require("cors")
 
+
 const app = express()
+
+require("./utils/cronjob")
 
 
 app.use(
