@@ -7,8 +7,6 @@ const cors = require("cors")
 
 const app = express()
 
-require("./utils/cronjob")
-
 
 app.use(
   cors({
@@ -16,6 +14,8 @@ app.use(
     credentials: true,
   })
 );
+
+
 // CORS alone does not prevent cross-origin form submissions.
 app.use((req, res, next) => {
     const source = req.get("Origin");
@@ -24,6 +24,7 @@ app.use((req, res, next) => {
     }
     next();
 });
+
 app.use(express.json())
 app.use(cookieParser())
 
@@ -38,6 +39,9 @@ app.use("/", authRouter)
 app.use("/", profileRouter)
 app.use("/", requestRouter)
 app.use("/", userRouter)
+
+require("./utils/cronjob")
+
 
 if (require.main === module) {
     connectDB().then(() => {
